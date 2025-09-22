@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+
+# Local state and secrets
+config.json
+state.json
+*.session
+*.session-* 
+*.log
+*.tmp
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+

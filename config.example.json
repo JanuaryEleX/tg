@@ -1,0 +1,19 @@
+{
+  "api_id": 123456,
+  "api_hash": "0123456789abcdef0123456789abcdef",
+  "phone_number": "+8613000000000",
+  "target_group": "@your_group_username_or_invite",
+  "session_file": "session_name",
+  "send_interval_seconds": 1.0,
+  "loop_delay_seconds": 0.2,
+  "timeout_seconds": 30,
+  "connection_retries": 5,
+  "use_ipv6": false,
+  "log_level": "INFO",
+  "proxy": {
+    "enabled": false,
+    "protocol": "socks5",
+    "address": "127.0.0.1",
+    "port": 7890
+  }
+}
