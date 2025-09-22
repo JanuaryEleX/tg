@@ -1,62 +1,59 @@
-# 快速开始
+# Telegram 已保存消息转发脚本（简版）
 
-这个脚本把你 Telegram 的“已保存消息”顺序转发到你指定的群组，支持断点续传。
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) [![Stars](https://img.shields.io/github/stars/JanuaryEleX/tg.svg)](https://github.com/JanuaryEleX/tg/stargazers) [![Issues](https://img.shields.io/github/issues/JanuaryEleX/tg.svg)](https://github.com/JanuaryEleX/tg/issues)
 
-## 1. 安装
-- Python 3.8+
-- 安装依赖：
-  - `pip install telethon pysocks`
-## 2. 获取 Telegram API 信息
-- 打开 `https://my.telegram.org` → 使用你的账号登录。
-- 进入 `API Development Tools` 创建应用，获得 `api_id` 和 `api_hash`。
+把 Telegram 的“已保存消息”按顺序转发到指定群组，支持断点续传，并自动处理限速（Flood/慢速模式）。
 
-## 3. 准备配置（config.json）
-把下面内容保存为同目录的 `config.json` 并按需修改：
+## 快速开始
+- 安装依赖：`pip install telethon pysocks`
+- 准备配置：复制 `config.example.json` 为 `config.json`，填写你的 `api_id`、`api_hash`、`phone_number`、`target_group`。
+- 运行脚本：`python forward_saved_to_group.py`
 
+常用参数：
+- `--limit N` 本次最多转发 N 条（先小批量测试推荐 10/20）。
+- `--start-from ID` 从指定消息 ID 开始。
+- `--dry-run` 仅模拟（不发送、不更新状态）。
+
+## 配置示例（config.json）
 ```
 {
   "api_id": 123456,
   "api_hash": "0123456789abcdef0123456789abcdef",
-  "phone_number": "+86你的手机号",
-  "target_group": "@你的群用户名或邀请链接",
+  "phone_number": "+8613000000000",
+  "target_group": "@your_group_username",
   "session_file": "session_name",
   "send_interval_seconds": 1.0,
   "proxy": { "enabled": false, "protocol": "socks5", "address": "127.0.0.1", "port": 7890 }
 }
 ```
 
-小贴士：
-- 目标群最好用 `@群用户名` 或邀请链接；数字 ID 解析不到时会报错。
-- 如果用代理，请把 `protocol` 与端口真实协议匹配（常见：`socks5` 或 `http`）。
-- 由于我在测试的时候一直连不上代理，所以直接使用带有翻墙的网络更简单？（比如clash的“允许来自局域网的连接”）
+## 使用示例
+```
+# 小批量试跑 20 条
+python forward_saved_to_group.py --limit 20
 
-## 4. 运行
-- 直接运行：`python forward_saved_to_group.py`
-- 首次会在终端让你登录（验证码/两步验证）。
-- 脚本会从你的“已保存消息”最旧未处理的位置开始往群里发。
+# 从指定 ID 开始
+python forward_saved_to_group.py --start-from 5000
 
-## 5. 常用命令
-- 先少量试跑：`python forward_saved_to_group.py --limit 20`
-- 指定起点：`python forward_saved_to_group.py --start-from 5000`
-- 仅模拟：`python forward_saved_to_group.py --dry-run`
+# 仅模拟（不发送/不更新）
+python forward_saved_to_group.py --dry-run
+```
 
-## 6. 断点续传
-- 进度保存在 `state.json`：`last_id` 是已处理到的最后消息。
-- 碰到限速会写入 `wait_until`，到时间自动继续；重启也会等。
+## 断点续传与限速
+- 进度保存在 `state.json` 的 `last_id`；成功发送后推进。
+- 触发限速会写入 `wait_until` 并自动等待，到点继续；重启也会先等待再继续。
+- 群有慢速模式（如 30 秒/条）时，将 `send_interval_seconds` 设为同等或更大。
 
-## 7. 被限速怎么办？
-- 日志会提示“需等待 N 秒（直到 T）”，耐心等即可。
-- 调大 `send_interval_seconds`（比如 2~5 秒）。
-- 群开了“慢速模式”，就把 `send_interval_seconds` 设为相同秒数或更大。
+## 代理与编码
+- 如需代理，在 `config.json` 的 `proxy` 中启用并配置（`protocol` 与端口协议一致，常见 `socks5`）。
+- Windows 如中文日志乱码：执行 `chcp 65001` 或设置 `PYTHONIOENCODING=utf-8`。
 
-## 8. 编码与日志
-- Windows 控制台中文乱码：先执行 `chcp 65001`，或设 `PYTHONIOENCODING=utf-8`。
+## 安全与提交
+- `.gitignore` 已忽略 `config.json`、`state.json`、`*.session` 等本地文件。
+- 仅提交 `forward_saved_to_group.py`、`config.example.json`、`README.md` 等公共文件。
 
-## 9. 目录里有什么
-- `forward_saved_to_group.py`：主脚本。
-- `config.json`：配置文件。
-- `state.json`：进度与限速等待。
-- `proxy_check.py`：网络/代理自检。
-
-就这些！能跑起来再慢慢调细节即可。
+## 目录
+- `forward_saved_to_group.py` 主脚本
+- `config.example.json` 示例配置
+- `.gitignore` 忽略文件配置
 
