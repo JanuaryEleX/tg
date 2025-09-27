@@ -2,7 +2,9 @@
   "api_id": 123456,
   "api_hash": "0123456789abcdef0123456789abcdef",
   "phone_number": "+8613000000000",
-  "target_group": "@your_group_username_or_invite",
+  "source_peer": "me",
+  "target_peer": "@target_group_or_channel",
+  "forward_oldest_first": true,
   "session_file": "session_name",
   "send_interval_seconds": 1.0,
   "loop_delay_seconds": 0.2,
@@ -17,3 +19,4 @@
     "port": 7890
   }
 }
+
